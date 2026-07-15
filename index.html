@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BAIA · La spiaggia giusta oggi in Liguria, senza folla e senza coda</title>
+<meta name="description" content="BAIA incrocia meteo del mare reale, affollamento previsto e viabilità per dirti qual è la spiaggia migliore in Liguria proprio adesso — e come arrivarci.">
+<meta property="og:title" content="BAIA · La spiaggia giusta oggi in Liguria">
+<meta property="og:description" content="Meteo del mare reale, affollamento previsto e viabilità: il miglior compromesso, non solo la spiaggia più bella.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌊</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Archivo:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --sea:#0d3b57; --sea-deep:#082738; --ochre:#e0a13a; --persiana:#3f6b52;
+    --paper:#faf6ee; --ink:#1c2b33; --muted:#5d7180;
+    --card:#ffffff; --line:#e3dcce; --good:#2f7d5a; --warn:#c07f1f; --bad:#b3402f;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{background:var(--paper); color:var(--ink); font-family:'Archivo',sans-serif; font-size:16px; line-height:1.6;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 24px;}
+
+  .preview-banner{background:var(--ochre); color:var(--sea-deep); text-align:center; font-size:13px; font-weight:600; padding:7px 16px; letter-spacing:.02em;}
+
+  header{background:var(--sea); color:var(--paper); padding:38px 0 32px; border-bottom:6px solid var(--ochre);}
+  .brand{font-family:'Fraunces',serif; font-weight:700; font-size:15px; letter-spacing:.28em; text-transform:uppercase; color:var(--ochre);}
+  h1{font-family:'Fraunces',serif; font-weight:600; font-size:clamp(28px,4.4vw,44px); line-height:1.12; margin-top:12px; max-width:24ch;}
+  .sub{margin-top:12px; color:#bcd2e0; max-width:64ch; font-size:15px;}
+  .snapshot{margin-top:18px; display:flex; gap:10px; flex-wrap:wrap; font-size:13px; align-items:center;}
+  .snapshot span{background:rgba(255,255,255,.09); border:1px solid rgba(255,255,255,.18); padding:4px 12px; border-radius:99px;}
+  .live-dot{width:8px; height:8px; border-radius:99px; background:#5fd39a; display:inline-block; margin-right:6px; box-shadow:0 0 0 0 rgba(95,211,154,.6); animation:pulse 2s infinite;}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(95,211,154,.5);}70%{box-shadow:0 0 0 7px rgba(95,211,154,0);}100%{box-shadow:0 0 0 0 rgba(95,211,154,0);}}
+
+  .panel{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px 28px; margin-top:-28px; box-shadow:0 8px 30px rgba(13,59,87,.08);}
+  h2{font-family:'Fraunces',serif; font-weight:600; font-size:18px; margin-bottom:4px;}
+  .hint{font-size:13px; color:var(--muted); margin-bottom:12px;}
+  .ctrl-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 28px;}
+  @media(max-width:680px){.ctrl-grid{grid-template-columns:1fr;}}
+  .row{display:flex; align-items:center; gap:12px; font-size:14px; flex-wrap:wrap;}
+  .row>label{font-weight:500; min-width:74px;}
+  .seg{display:flex; gap:6px; flex-wrap:wrap;}
+  .seg button{border:1px solid var(--line); background:var(--paper); padding:6px 14px; border-radius:99px; font-family:'Archivo'; font-size:13px; cursor:pointer; color:var(--ink);}
+  .seg button.on{background:var(--sea); color:var(--paper); border-color:var(--sea);}
+
+  .traffic{margin-top:22px; background:var(--card); border:1px solid var(--line); border-radius:16px; padding:22px 28px;}
+  .traffic-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px;}
+  .badge-demo{font-size:11px; background:#f0ebdf; color:#6b6250; padding:2px 10px; border-radius:99px; font-weight:600;}
+  .corridors{display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin-top:14px;}
+  .corr{border:1px solid var(--line); border-radius:12px; padding:11px 13px;}
+  .corr .cname{font-weight:600; font-size:14px;}
+  .corr .cdesc{font-size:12px; color:var(--muted); margin-bottom:8px;}
+  .tstate{display:flex; gap:4px;}
+  .tstate button{flex:1; border:1px solid var(--line); background:var(--paper); font-size:11.5px; padding:4px 2px; border-radius:8px; cursor:pointer; font-family:'Archivo';}
+  .tstate button.s0.on{background:#e2f1e8; border-color:var(--good); color:var(--good); font-weight:600;}
+  .tstate button.s1.on{background:#faf0da; border-color:var(--warn); color:var(--warn); font-weight:600;}
+  .tstate button.s2.on{background:#f8e6e2; border-color:var(--bad); color:var(--bad); font-weight:600;}
+
+  section{margin-top:40px;}
+  .list-head{display:flex; justify-content:space-between; align-items:baseline; flex-wrap:wrap; gap:8px; margin-bottom:16px;}
+  .legend{font-size:12px; color:var(--muted);}
+
+  #coast{width:100%; background:linear-gradient(180deg,#f2ede1 0%,#f2ede1 38%,#cfe3ec 38%,#b8d5e4 100%); border:1px solid var(--line); border-radius:16px;}
+  .pin{cursor:pointer;} .pin circle{stroke:#fff; stroke-width:2;}
+  .pin text{font-size:10.5px; fill:var(--ink); paint-order:stroke; stroke:#faf6eecc; stroke-width:3;}
+  .coast-label{font-family:'Fraunces',serif; font-size:12px; fill:#8a9aa6; font-style:italic;}
+
+  .cards{display:grid; gap:12px;}
+  .bcard{background:var(--card); border:1px solid var(--line); border-radius:14px; overflow:hidden; display:grid; grid-template-columns:140px 42px 1fr auto; align-items:center;}
+  @media(max-width:760px){.bcard{grid-template-columns:80px 30px 1fr;} .scores{grid-column:1/-1; padding:0 18px 16px;}}
+  .photo{align-self:stretch; min-height:118px; display:flex; align-items:flex-end; padding:8px; color:#fff; font-family:'Fraunces',serif; font-size:26px; font-weight:700; text-shadow:0 1px 6px rgba(0,0,0,.35);}
+  .bcard .pos{font-family:'Fraunces',serif; font-size:23px; font-weight:600; color:var(--line); text-align:center;}
+  .bcard.top .pos{color:var(--ochre);}
+  .bmain{padding:15px 16px 15px 0;}
+  .bname{font-family:'Fraunces',serif; font-weight:600; font-size:19px;}
+  .bzone{font-size:12.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.08em;}
+  .wxline{font-size:12.5px; color:var(--muted); margin-top:3px;}
+  .btags{margin-top:6px; display:flex; gap:6px; flex-wrap:wrap;}
+  .btags em{font-style:normal; font-size:11.5px; background:#f0ebdf; border-radius:99px; padding:2px 9px; color:#6b6250;}
+  .quad{font-size:11.5px; border-radius:99px; padding:2px 10px; font-weight:600; display:inline-block; margin-top:8px;}
+  .q-gem{background:#e2f1e8; color:var(--good);} .q-full{background:#faf0da; color:var(--warn);}
+  .q-empty{background:#eef1f3; color:var(--muted);} .q-avoid{background:#f8e6e2; color:var(--bad);}
+  .swap{margin-top:6px; font-size:13px; color:var(--persiana);}
+  .travel{margin-top:6px; font-size:13px;}
+  .travel.t0{color:var(--good);} .travel.t1{color:var(--warn);} .travel.t2{color:var(--bad);}
+  .train{margin-top:2px; font-size:13px; color:var(--sea); font-weight:500;}
+  .scores{display:flex; gap:16px; text-align:center; padding-right:20px;}
+  .scores .s{min-width:58px;}
+  .scores .v{font-family:'Fraunces',serif; font-size:24px; font-weight:700; line-height:1;}
+  .scores .l{font-size:10.5px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-top:4px;}
+  .v.c-good{color:var(--good);} .v.c-warn{color:var(--warn);} .v.c-bad{color:var(--bad);}
+
+  .loading{text-align:center; padding:50px 20px; color:var(--muted);}
+  .spin{width:26px;height:26px;border:3px solid var(--line);border-top-color:var(--sea);border-radius:99px;animation:sp 1s linear infinite;margin:0 auto 12px;}
+  @keyframes sp{to{transform:rotate(360deg);}}
+
+  footer{margin:56px 0 48px; font-size:13px; color:var(--muted); border-top:1px solid var(--line); padding-top:20px;}
+  footer b{color:var(--ink);} footer a{color:var(--sea);}
+</style>
+</head>
+<body>
+
+<div class="preview-banner">🌊 BAIA · anteprima pubblica — meteo del mare e viabilità A12 in tempo reale</div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">Baia · MVP</div>
+    <h1>La spiaggia giusta oggi in Liguria, senza folla e senza coda.</h1>
+    <p class="sub">BAIA legge il meteo del mare reale spiaggia per spiaggia (vento, onde, cielo da Open-Meteo), lo incrocia con l'affollamento previsto e la viabilità dei corridoi da Genova, e ti dice qual è il miglior compromesso proprio adesso — non solo la spiaggia più bella sulla carta.</p>
+    <div class="snapshot" id="snapshot"><span><span class="live-dot"></span>Carico i dati del mare…</span></div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="panel">
+    <h2>Il tuo contesto</h2>
+    <p class="hint">Il meteo arriva in tempo reale; questi comandi dicono a BAIA chi sei oggi.</p>
+    <div class="ctrl-grid">
+      <div class="row"><label>Giorno</label><div class="seg" id="daySeg"><button data-v="feriale" class="on">Feriale</button><button data-v="sabato">Sabato</button><button data-v="domenica">Domenica / festivo</button></div></div>
+      <div class="row"><label>Fascia</label><div class="seg" id="hourSeg"><button data-v="mattina">Mattina</button><button data-v="centrale" class="on">Ore centrali</button><button data-v="pomeriggio">Pomeriggio</button></div></div>
+    </div>
+  </div>
+
+  <div class="traffic">
+    <div class="traffic-head">
+      <h2>Viabilità dei corridoi</h2>
+      <span class="badge-demo" id="trafficBadge">Carico il traffico reale…</span>
+    </div>
+    <p class="hint">Stato reale da TomTom (velocità sull'A12 ai punti chiave: Recco, Rapallo, Sestri). Puoi comunque forzare uno stato per simulare uno scenario — pesa sul punteggio e attiva il suggerimento treno dove la stazione è vicina alla spiaggia.</p>
+    <div class="corridors" id="corridors"></div>
+  </div>
+
+  <section>
+    <div class="list-head"><h2>La costa adesso</h2><span class="legend">Pin colorati per compromesso · Genova → Sestri Levante</span></div>
+    <svg id="coast" viewBox="0 0 720 300"></svg>
+  </section>
+
+  <section>
+    <div class="list-head"><h2>Classifica del compromesso</h2><span class="legend">Condizioni reali − affollamento previsto − penalità viaggio</span></div>
+    <div class="cards" id="cards"><div class="loading"><div class="spin"></div>Interrogo Open-Meteo per ogni spiaggia…</div></div>
+  </section>
+
+  <footer>
+    <p><b>BAIA — anteprima.</b> Il meteo del mare (vento, raffiche, cielo, altezza d'onda) è reale e in tempo reale, da <a href="https://open-meteo.com" target="_blank" rel="noopener">Open-Meteo</a> (dati <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), interrogato alle coordinate di ogni spiaggia. L'<b>affollamento</b> è una previsione da modello (giorno, notorietà, capienza, accessibilità), non una misura. La <b>viabilità</b> è per ora simulata a mano: il feed reale arriverà tramite una funzione serverless su Netlify. Immagini: segnaposto in attesa di foto con licenza pulita. Orientamenti, ripari e pesi del modello: stime da calibrare sul campo.</p>
+  </footer>
+</div>
+
+<script>
+"use strict";
+// ---- Dataset spiagge (coordinate reali, il resto stimato e da calibrare) ----
+const BEACHES=[
+ {id:"boccadasse",name:"Boccadasse",zone:"Genova",lat:44.389,lon:8.982,facing:165,cap:.15,fame:.95,access:.55,tags:["borgo","ghiaia","scenografica"],shelter:{},corridor:0,station_m:1200,hue:[14,60,45]},
+ {id:"vernazzola",name:"Vernazzola",zone:"Genova",lat:44.386,lon:8.991,facing:170,cap:.2,fame:.4,access:.6,tags:["borgo","ghiaia","tranquilla"],shelter:{},corridor:0,station_m:900,hue:[200,45,40]},
+ {id:"sturla",name:"Sturla",zone:"Genova",lat:44.383,lon:8.982,facing:180,cap:.5,fame:.5,access:.8,tags:["urbana","famiglie","ghiaia"],shelter:{},corridor:0,station_m:700,hue:[35,55,48]},
+ {id:"sori",name:"Sori",zone:"Golfo Paradiso",lat:44.376,lon:9.107,facing:195,cap:.25,fame:.35,access:.7,tags:["paese","famiglie","ghiaia"],shelter:{},corridor:1,station_m:400,hue:[160,35,38]},
+ {id:"recco",name:"Recco",zone:"Golfo Paradiso",lat:44.361,lon:9.144,facing:185,cap:.45,fame:.4,access:.8,tags:["urbana","famiglie","ghiaia"],shelter:{},corridor:1,station_m:500,hue:[210,50,42]},
+ {id:"camogli",name:"Camogli",zone:"Golfo Paradiso",lat:44.348,lon:9.155,facing:230,cap:.45,fame:.85,access:.75,tags:["borgo","ghiaia","scenografica"],shelter:{E:.5},corridor:1,station_m:300,hue:[350,45,45]},
+ {id:"sanfruttuoso",name:"San Fruttuoso",zone:"Portofino",lat:44.316,lon:9.174,facing:175,cap:.08,fame:.8,access:.15,tags:["selvaggia","scenografica","snorkeling","ghiaia"],shelter:{W:.7,N:.6},corridor:1,station_m:99999,boat:true,hue:[170,40,32]},
+ {id:"paraggi",name:"Paraggi",zone:"Portofino",lat:44.313,lon:9.208,facing:140,cap:.1,fame:.85,access:.35,tags:["sabbia","acque-basse","scenografica"],shelter:{W:.8,SW:.6,N:.5},corridor:2,station_m:3500,hue:[95,35,42]},
+ {id:"ghiaia",name:"Santa Margherita – Ghiaia",zone:"Tigullio",lat:44.335,lon:9.213,facing:120,cap:.5,fame:.6,access:.85,tags:["urbana","famiglie","servizi","ghiaia"],shelter:{W:.6,SW:.5},corridor:2,station_m:600,hue:[25,60,50]},
+ {id:"zoagli",name:"Zoagli",zone:"Tigullio",lat:44.337,lon:9.267,facing:190,cap:.3,fame:.3,access:.65,tags:["paese","tranquilla","ghiaia"],shelter:{},corridor:2,station_m:350,hue:[230,35,45]},
+ {id:"baiasilenzio",name:"Baia del Silenzio",zone:"Sestri Levante",lat:44.271,lon:9.394,facing:45,cap:.18,fame:.95,access:.7,tags:["sabbia","borgo","scenografica","acque-basse"],shelter:{SW:.8,S:.7,W:.7},corridor:3,station_m:500,hue:[45,65,50]},
+ {id:"rivatrigoso",name:"Riva Trigoso",zone:"Sestri Levante",lat:44.256,lon:9.415,facing:215,cap:.75,fame:.35,access:.75,tags:["ampia","famiglie","ghiaia"],shelter:{},corridor:3,station_m:600,hue:[190,40,45]},
+];
+const CORRIDORS=[
+ {name:"Genova città",desc:"Corso Italia · viabilità urbana",state:0},
+ {name:"A12 · Golfo Paradiso",desc:"Uscita Recco · SS1 Aurelia",state:0},
+ {name:"A12 · Tigullio",desc:"Uscita Rapallo · SP227",state:0},
+ {name:"A12 · Sestri Levante",desc:"Uscita Sestri Levante",state:0},
+];
+const TLAB=["Scorrevole","Rallentato","In coda"];
+const WINDS=[[0,"Tramontana"],[45,"Grecale"],[90,"Levante"],[135,"Scirocco"],[180,"Ostro"],[225,"Libeccio"],[270,"Ponente"],[315,"Maestrale"]];
+let S={day:"feriale",hour:"centrale"};
+let WX={}; // id -> {wind,gust,dir,wave,code,ok}
+
+// ---- WMO weather code → cielo semplificato ----
+function skyFromCode(c){
+  if(c<=1)return"sole"; if(c<=3)return"variabile";
+  if(c>=45)return"pioggia"; return"variabile";
+}
+function windName(dir){ return WINDS[Math.floor(((dir+22.5)%360)/45)][1]; }
+const sector=d=>["N","NE","E","SE","S","SW","W","NW"][Math.floor(((d+22.5)%360)/45)];
+const angdiff=(a,b)=>{let d=Math.abs(a-b)%360;return d>180?360-d:d;};
+
+// ---- indice orario: prende il valore dell'ora rappresentativa della fascia ----
+function hourIndex(){ return {mattina:9,centrale:13,pomeriggio:17}[S.hour]; }
+
+// ---- Fetch reale Open-Meteo (meteo + marine) per una spiaggia ----
+async function fetchBeach(b){
+  const hi=hourIndex();
+  const fUrl=`https://api.open-meteo.com/v1/forecast?latitude=${b.lat}&longitude=${b.lon}`+
+    `&hourly=wind_speed_10m,wind_direction_10m,wind_gusts_10m,weather_code&forecast_days=1&timezone=Europe%2FRome`;
+  const mUrl=`https://marine-api.open-meteo.com/v1/marine?latitude=${b.lat}&longitude=${b.lon}`+
+    `&hourly=wave_height&forecast_days=1&timezone=Europe%2FRome`;
+  try{
+    const [fR,mR]=await Promise.all([fetch(fUrl),fetch(mUrl)]);
+    const f=await fR.json();
+    let wave=0.4, waveOk=false;
+    try{ const m=await mR.json(); const w=m?.hourly?.wave_height?.[hi]; if(typeof w==="number"){wave=w;waveOk=true;} }catch(e){}
+    const h=f.hourly;
+    return {
+      wind:Math.round(h.wind_speed_10m[hi]),
+      gust:Math.round(h.wind_gusts_10m[hi]),
+      dir:h.wind_direction_10m[hi],
+      code:h.weather_code[hi],
+      wave, waveOk, ok:true
+    };
+  }catch(e){
+    return {wind:8,gust:14,dir:200,code:1,wave:0.4,waveOk:false,ok:false};
+  }
+}
+
+// ---- Modello di punteggio (identico al prototipo, ma su dati reali per-spiaggia) ----
+function condScore(b,wx){
+  const diff=angdiff(wx.dir,b.facing);
+  const exposure=Math.max(0,Math.cos(diff*Math.PI/180));
+  const shel=b.shelter[sector(wx.dir)]||0;
+  const eff=exposure*(1-shel);
+  const feltWind=wx.wind*(0.3+0.7*eff);
+  const windPen=Math.min(5,(feltWind/40)*5);
+  const feltWave=wx.wave*(0.2+0.8*eff);
+  const wavePen=Math.min(3.5,feltWave*2.8);
+  const skyPen={sole:0,variabile:1.2,pioggia:4.5}[skyFromCode(wx.code)];
+  return Math.max(0,Math.round((10-windPen-wavePen-skyPen)*10)/10);
+}
+function crowdScore(b,cond){
+  const dayF={feriale:.45,sabato:.85,domenica:1}[S.day];
+  const hourF={mattina:.7,centrale:1,pomeriggio:.85}[S.hour];
+  const pressure=(.35*dayF+.25*b.fame+.25*(cond/10)*.9+.15*b.access)*hourF;
+  const relief=.35*b.cap;
+  return Math.max(0,Math.min(10,Math.round((pressure-relief)*125)/10));
+}
+function travel(b){
+  const st=CORRIDORS[b.corridor].state;
+  let pen=[0,1.0,2.2][st], train=false;
+  if(st>0&&b.station_m<=800&&!b.boat){train=true;pen=Math.min(pen,0.5);}
+  return{pen,train,state:st};
+}
+function quadrant(c,k){
+  const g=c>=6.5,l=k<6.5;
+  if(g&&l)return["q-gem","Gemma di oggi"]; if(g&&!l)return["q-full","Bella ma piena"];
+  if(!g&&l)return["q-empty","Vuota per un motivo"]; return["q-avoid","Da evitare"];
+}
+const similar=(a,b)=>a.tags.filter(t=>b.tags.includes(t)).length;
+
+function compute(){
+  const rows=BEACHES.map(b=>{
+    const wx=WX[b.id]||{wind:8,gust:14,dir:200,code:1,wave:.4,waveOk:false,ok:false};
+    const c=condScore(b,wx),k=crowdScore(b,c),t=travel(b);
+    return{b,wx,c,k,t,combo:Math.round((c-0.35*k-t.pen)*10)/10};
+  });
+  rows.sort((x,y)=>y.combo-x.combo);
+  rows.forEach(r=>{
+    r.swap=null;
+    if(r.c>=6.5&&r.k>=6.5){
+      const alt=rows.filter(o=>o!==r&&similar(o.b,r.b)>=1&&o.c>=r.c-1.5&&o.k<=r.k-2).sort((x,y)=>x.k-y.k)[0];
+      if(alt)r.swap=alt.b.name;
+    }
+  });
+  return rows;
+}
+const colorFor=(v,inv)=>{const x=inv?10-v:v;return x>=6.5?"c-good":x>=4?"c-warn":"c-bad";};
+const comboColor=v=>v>=5.5?"#2f7d5a":v>=3?"#c07f1f":"#b3402f";
+
+function render(){
+  const rows=compute();
+  document.getElementById("cards").innerHTML=rows.map((r,i)=>{
+    const[qc,ql]=quadrant(r.c,r.k);
+    const[h,s,l]=r.b.hue;
+    const photo=`background:linear-gradient(160deg,hsl(${h},${s}%,${l+18}%),hsl(${h},${s}%,${l-6}%));`;
+    const wx=r.wx;
+    const wxline=`${windName(wx.dir)} ${wx.wind} km/h · onda ${wx.wave.toFixed(1).replace(".",",")} m${wx.waveOk?"":" (stima)"} · ${skyFromCode(wx.code)}${wx.ok?"":" · dati non disponibili"}`;
+    const trav=r.b.boat
+      ?`<div class="travel t0">⛵ Solo battello o sentiero — il traffico non la tocca</div>`
+      :`<div class="travel t${r.t.state}">${["🟢","🟡","🔴"][r.t.state]} ${CORRIDORS[r.b.corridor].name}: ${TLAB[r.t.state].toLowerCase()}${r.t.pen>0&&!r.t.train?` · −${r.t.pen.toFixed(1)} pt`:""}</div>`;
+    const train=r.t.train?`<div class="train">🚆 Meglio in treno: stazione a ${r.b.station_m} m</div>`:"";
+    return`<div class="bcard${i===0?" top":""}">
+      <div class="photo" style="${photo}">${r.b.name.charAt(0)}</div>
+      <div class="pos">${String(i+1).padStart(2,"0")}</div>
+      <div class="bmain">
+        <div class="bname">${r.b.name}</div>
+        <div class="bzone">${r.b.zone}</div>
+        <div class="wxline">${wxline}</div>
+        <div class="btags">${r.b.tags.map(t=>`<em>${t}</em>`).join("")}</div>
+        <span class="quad ${qc}">${ql}</span>
+        ${r.swap?`<div class="swap">↳ Alternativa simile con meno gente: <b>${r.swap}</b></div>`:""}
+        ${trav}${train}
+      </div>
+      <div class="scores">
+        <div class="s"><div class="v ${colorFor(r.c)}">${r.c.toFixed(1)}</div><div class="l">Condizioni</div></div>
+        <div class="s"><div class="v ${colorFor(r.k,true)}">${r.k.toFixed(1)}</div><div class="l">Folla</div></div>
+        <div class="s"><div class="v" style="color:var(--sea)">${r.combo.toFixed(1)}</div><div class="l">Compromesso</div></div>
+      </div>
+    </div>`;
+  }).join("");
+  renderCoast(rows);
+}
+const PINPOS={boccadasse:[70,118],vernazzola:[95,124],sturla:[122,128],sori:[188,140],recco:[218,148],
+ camogli:[248,160],sanfruttuoso:[300,214],paraggi:[345,196],ghiaia:[372,168],zoagli:[440,158],
+ baiasilenzio:[560,168],rivatrigoso:[620,180]};
+function renderCoast(rows){
+  const land="M0,0 L720,0 L720,150 C690,168 640,186 600,164 C575,150 545,152 520,150 C480,146 455,150 420,146 C395,142 385,156 368,160 C350,208 322,232 300,224 C278,216 268,182 262,156 C240,146 214,136 190,128 C150,114 110,112 70,104 C40,98 15,92 0,88 Z";
+  let s=`<path d="${land}" fill="#f2ede1" stroke="#d8d0bd" stroke-width="1.5"/>
+  <text class="coast-label" x="30" y="50">Genova</text>
+  <text class="coast-label" x="300" y="262" text-anchor="middle">Promontorio di Portofino</text>
+  <text class="coast-label" x="600" y="120" text-anchor="middle">Sestri Levante</text>`;
+  rows.forEach(r=>{const p=PINPOS[r.b.id];if(!p)return;
+    s+=`<g class="pin"><circle cx="${p[0]}" cy="${p[1]}" r="8" fill="${comboColor(r.combo)}"/>
+    <text x="${p[0]}" y="${p[1]-13}" text-anchor="middle">${r.b.name}</text></g>`;});
+  document.getElementById("coast").innerHTML=s;
+}
+function renderCorridors(){
+  document.getElementById("corridors").innerHTML=CORRIDORS.map((c,i)=>{
+    const live=c.live?` · <span style="color:var(--good)">reale</span>${c.speed!=null?` ${c.speed} km/h`:""}`:"";
+    return`<div class="corr"><div class="cname">${c.name}</div><div class="cdesc">${c.desc}${live}</div>
+    <div class="tstate">${TLAB.map((l,st)=>`<button class="s${st}${c.state===st?" on":""}" onclick="setCorr(${i},${st})">${l}</button>`).join("")}</div></div>`;
+  }).join("");
+}
+window.setCorr=(i,st)=>{CORRIDORS[i].state=st;CORRIDORS[i].live=false;renderCorridors();render();};
+
+async function loadTraffic(){
+  const badge=document.getElementById("trafficBadge");
+  try{
+    const r=await fetch("/.netlify/functions/traffic");
+    const j=await r.json();
+    if(!j.ok||!Array.isArray(j.corridors))throw new Error("bad payload");
+    let applied=0;
+    j.corridors.forEach(c=>{
+      if(c.corridor==null||c.state==null)return;
+      const cor=CORRIDORS[c.corridor]; if(!cor)return;
+      cor.state=c.state; cor.live=true; cor.speed=c.currentSpeed??null; applied++;
+    });
+    if(applied>0){
+      const when=j.updatedAt?new Date(j.updatedAt).toLocaleTimeString("it-IT",{hour:"2-digit",minute:"2-digit"}):"";
+      badge.textContent=`🔴 traffico reale · TomTom${when?" · agg. "+when:""}${j.cached?" (cache)":""}`;
+      badge.style.background="#e2f1e8"; badge.style.color="#2f7d5a";
+    }else{
+      badge.textContent="⚠️ traffico non disponibile — imposta manualmente";
+    }
+    renderCorridors(); render();
+  }catch(e){
+    badge.textContent="⚠️ traffico offline — usa i comandi manuali";
+    badge.style.background="#faf0da"; badge.style.color="#c07f1f";
+  }
+}
+
+[["daySeg","day"],["hourSeg","hour"]].forEach(([id,key])=>{
+  document.getElementById(id).querySelectorAll("button").forEach(b=>b.addEventListener("click",async()=>{
+    document.getElementById(id).querySelectorAll("button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");S[key]=b.dataset.v;
+    if(key==="hour"){ await loadAll(); } else { render(); }
+  }));
+});
+
+function updateSnapshot(){
+  const anyOk=Object.values(WX).some(w=>w.ok);
+  const now=new Date().toLocaleString("it-IT",{weekday:"long",day:"numeric",month:"long"});
+  const ref=WX["boccadasse"]||Object.values(WX)[0];
+  const el=document.getElementById("snapshot");
+  if(anyOk&&ref){
+    el.innerHTML=`<span><span class="live-dot"></span>Dati del mare in tempo reale</span>`+
+      `<span>${now}</span><span>Rif. Genova: ${windName(ref.dir)} ${ref.wind} km/h</span>`+
+      `<span>onda ${ref.wave.toFixed(1).replace(".",",")} m</span><span>${skyFromCode(ref.code)}</span>`;
+  }else{
+    el.innerHTML=`<span>⚠️ Open-Meteo non raggiungibile — mostro stime di riserva</span>`;
+  }
+}
+
+async function loadAll(){
+  const results=await Promise.all(BEACHES.map(b=>fetchBeach(b).then(wx=>[b.id,wx])));
+  WX=Object.fromEntries(results);
+  updateSnapshot(); render();
+}
+renderCorridors();
+loadAll();
+loadTraffic();
+</script>
+</body>
+</html>

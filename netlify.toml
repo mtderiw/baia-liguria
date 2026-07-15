@@ -1,0 +1,11 @@
+[build]
+  publish = "."
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# La funzione traffico è raggiungibile a /.netlify/functions/traffic
+# La chiave TomTom si imposta come variabile d'ambiente TOMTOM_API_KEY
+# nelle impostazioni del sito su Netlify (Site settings → Environment variables),
+# MAI in questo file e MAI nel codice del browser.
